@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Uploader | Cold Rock Software</title>
+    <link rel="shortcut icon" href="/images/favicon.png">
+    <link href="/css/materialize.min.css" rel="stylesheet">
+    <link href="/css/uploader.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="logo">
+    <a href="/">
+        <img src="/images/favicon.png" alt="Cold Rock Software Logo">
+    </a>
+</div>
+
+<div class="container">
+    <form id="uploadForm">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <div class="file-field input-field">
+            <div class="btn black">
+                <span>Choose File</span>
+                <input type="file" name="fileUpload" id="fileUpload" required>
+            </div>
+            <div class="file-path-wrapper">
+                <input class="file-path validate" type="text" placeholder="Max. Size: 500mb">
+            </div>
+        </div>
+
+        <div class="progress" style="display:none;">
+            <div class="determinate" style="width: 0;" id="progressBar"></div>
+        </div>
+
+        <button id="submitButton" type="submit" class="btn-large waves-effect waves-light black">
+            upload file
+        </button>
+    </form>
+
+    <p id="statusMessage" class="center-align"></p>
+</div>
+
+<footer>
+    <%= currentYear %> &copy; <a target="_blank" href="https://coldrocksoftware.com/?utm_source=<%= baseUrl %>">
+        Cold Rock Software
+    </a>
+</footer>
+
+<script src="/js/jquery-3.6.0.min.js"></script>
+<script src="/js/materialize.min.js"></script>
+<script src="/js/uploader.min.js"></script>
+
+</body>
+</html>
