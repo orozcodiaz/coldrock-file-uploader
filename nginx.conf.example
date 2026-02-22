@@ -1,0 +1,54 @@
+server {
+    listen 80;
+    server_name upld.cldrck.com;
+
+    charset utf-8;
+    error_log /var/www/upld.cldrck.com/logs/error.log;
+    access_log /var/www/upld.cldrck.com/logs/access.log;
+
+    # When enabled - you can't use site's content in iFrame
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-XSS-Protection "1; mode=block";
+    add_header X-Content-Type-Options "nosniff";
+
+    # Redirect www to non-www
+    #if ($host = www.upld.cldrck.com) {
+        #return 301 https://upld.cldrck.com$request_uri;
+    #}
+
+    client_max_body_size 500M;
+
+    location = /robots.txt {
+        root /var/www/upld.cldrck.com/public_html/public;
+        access_log on;
+    }
+
+    location = /favicon.ico {
+        root /var/www/upld.cldrck.com/public_html/public;
+        access_log off;
+    }
+
+    location / {
+        proxy_pass http://localhost:5000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # Serve static files directly
+    location ~* \.(jpg|jpeg|png|gif|ico|webp|svg|woff|woff2|ttf|otf|eot|css|js)$ {
+        root /var/www/upld.cldrck.com/public_html/public;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+    }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+
+    location ~ /\.git {
+        deny all;
+        return 403;
+    }
+}
