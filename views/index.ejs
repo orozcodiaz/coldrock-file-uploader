@@ -33,9 +33,12 @@
             <div class="determinate" style="width: 0;" id="progressBar"></div>
         </div>
 
-        <button id="submitButton" type="submit" class="btn-large waves-effect waves-light black">
+        <button id="submitButton" type="submit" class="btn-large waves-effect waves-light black"<%= recaptchaSiteKey ? ' disabled' : '' %>>
             upload file
         </button>
+        <% if (recaptchaSiteKey) { %>
+        <div id="recaptchaContainer"></div>
+        <% } %>
     </form>
 
     <p id="statusMessage" class="center-align"></p>
@@ -49,7 +52,11 @@
 
 <script src="/js/jquery-3.6.0.min.js"></script>
 <script src="/js/materialize.min.js"></script>
-<script src="/js/uploader.min.js"></script>
+<% if (recaptchaSiteKey) { %>
+<script src="https://www.google.com/recaptcha/api.js?onload=recaptchaUploadReady&render=explicit" async defer></script>
+<script>window.RECAPTCHA_SITE_KEY = "<%= recaptchaSiteKey %>";</script>
+<% } %>
+<script src="/js/uploader.js"></script>
 
 </body>
 </html>

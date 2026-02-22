@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File ready | Cold Rock Software</title>
+    <link rel="shortcut icon" href="/images/favicon.png">
+    <link href="/css/materialize.min.css" rel="stylesheet">
+    <link href="/css/uploader.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="logo">
+    <a href="/">
+        <img src="/images/favicon.png" alt="Cold Rock Software Logo">
+    </a>
+</div>
+
+<div class="container">
+    <p class="center-align">Your file is ready.</p>
+    <div class="card-panel grey lighten-4" id="resultPanel" data-link-url="<%= linkUrl %>" data-download-url="<%= downloadUrl %>" data-filename="<%= originalName %>">
+        <p class="center-align" style="margin: 0;">
+            <button type="button" class="btn-large black" id="downloadBtn" data-label="Download <%= originalName %>"<%= recaptchaSiteKey ? ' disabled' : '' %>>Download <%= originalName %></button>
+        </p>
+        <p class="center-align" style="margin: 0.5rem 0 0 0; font-size: 1rem;">
+            <button type="button" class="btn-small black" id="copyBtn">Copy link</button>
+        </p>
+    </div>
+    <p class="center-align grey-text"><%= originalName %></p>
+    <p class="center-align"><a href="/">Upload another file</a></p>
+    <% if (recaptchaSiteKey) { %>
+    <div id="recaptchaDownloadContainer"></div>
+    <% } %>
+</div>
+
+<footer>
+    <%= currentYear %> &copy; <a target="_blank" href="https://coldrocksoftware.com/?utm_source=<%= linkUrl %>">Cold Rock Software</a>
+</footer>
+
+<script src="/js/jquery-3.6.0.min.js"></script>
+<script src="/js/materialize.min.js"></script>
+<% if (recaptchaSiteKey) { %>
+<script src="https://www.google.com/recaptcha/api.js?onload=recaptchaDownloadReady&render=explicit" async defer></script>
+<script>
+window.RECAPTCHA_SITE_KEY = "<%= recaptchaSiteKey %>";
+window.DOWNLOAD_URL = "<%= downloadUrl %>";
+window.DOWNLOAD_FILENAME = "<%= originalName %>";
+window.CSRF_TOKEN = "<%= csrfToken %>";
+</script>
+<% } %>
+<script src="/js/file_page.js"></script>
+</body>
+</html>
