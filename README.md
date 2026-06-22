@@ -59,6 +59,41 @@ If reCAPTCHA keys are missing, the app still runs; upload and download will resp
 
 ---
 
+## CLI
+
+A small CLI for inspecting what's been uploaded—no need to crack open the SQLite file by hand.
+
+```bash
+# List the 50 most recent uploads (default)
+npm run files
+
+# Same thing, explicitly
+node cli.js list
+
+# Filter, paginate, sort
+node cli.js list --limit 10 --offset 20 --search report --order asc
+
+# Machine-readable
+node cli.js list --json > uploads.json
+
+# Full details for one upload (storage path, size, IP, user agent, timestamp)
+node cli.js show jUdsSp
+node cli.js show jUdsSp --json
+```
+
+The table view shows id, original name, size on disk, upload time, source IP, and whether the underlying file is still present in `./uploads` (helpful for spotting orphaned DB rows). `--search` matches against the short id, the original filename, and the stored filename.
+
+NPM script shortcuts:
+
+| Script | Equivalent |
+|--------|------------|
+| `npm run files` | `node cli.js` (defaults to `list`) |
+| `npm run files:list` | `node cli.js list` |
+
+Pass extra flags through npm with `--`, e.g. `npm run files -- list --limit 5 --json`.
+
+---
+
 ## Tech stack
 
 Express, Multer, SQLite3, EJS, cookie-parser, csurf (CSRF), nanoid for short IDs and storage filenames. Frontend: Materialize CSS, jQuery. reCAPTCHA v2 (invisible) for optional bot protection.
